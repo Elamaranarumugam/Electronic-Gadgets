@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Cart{% endblock title %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="border rounded p-4 m-4">
+
+        <p class="display-4 pl-4 ml-4">
+            My Cart
+        </p>
+
+        <hr>
+
+        <table class="table table-bordered">
+
+            <thead class="thead-dark">
+
+                <tr>
+
+                    <th>Sr No.</th>
+
+                    <th>Image</th>
+
+                    <th>Product Name</th>
+
+                    <th>Quantity</th>
+
+                    <th>Price</th>
+
+                    <th colspan="4">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in cart %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        {% if item.image %}
+                        <img src="{{ item.image.url }}"
+                             class="rounded-circle"
+                             style="height:80px;width:80px;">
+                        {% endif %}
+                    </td>
+
+                    <td>{{ item.product.name }}</td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>₹ {{ item.price }}</td>
+
+                    <td>
+                        <a href="{% url 'minus_cart' item.id %}"
+                           class="btn btn-primary btn-sm">
+                            -
+                        </a>
+                    </td>
+
+                    <td>
+                        <span>{{ item.quantity }}</span>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'plus_cart' item.id %}"
+                           class="btn btn-success btn-sm">
+                            +
+                        </a>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'remove_cart' item.id %}"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="9" class="text-center">
+                        Your Cart is Empty
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <hr>
+
+        <h4 class="text-right">
+            Total : ₹ {{ total }}
+        </h4>
+
+        <div class="m-3 p-3">
+
+            <a href="#"
+               class="btn btn-outline-info border rounded col-lg-3 float-right">
+
+                Check Out
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

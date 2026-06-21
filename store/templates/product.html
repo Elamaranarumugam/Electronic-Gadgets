@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Product Detail</h2>
+
+{% if product.image %}
+    <img src="{{ product.image.url }}" width="300">
+{% endif %}
+
+<h3>{{ product.name }}</h3>
+
+<p>{{ product.description }}</p>
+
+<p>₹ {{ product.price }}</p>
+
+<form action="{% url 'add_to_cart' %}" method="POST">
+    {% csrf_token %}
+
+    <input type="hidden" name="product_id" value="{{ product.id }}">
+
+    {% if item_already_in_cart %}
+        <button disabled>Already in Cart</button>
+        <a href="/cart/">Go to Cart</a>
+    {% else %}
+        <button type="submit">Add to Cart</button>
+    {% endif %}
+
+</form>
+
+{% endblock %}
